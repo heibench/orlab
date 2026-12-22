@@ -40,6 +40,9 @@ test-integration:
 docs cmd="build":
     uv run --group docs mkdocs {{cmd}} {{ if cmd == "build" { "--strict" } else { "" } }}
 
+# GHSA-rr9w-vmjp-9cg9: pillow <=13.0.0 (via matplotlib, examples group) has no
+# patched release; orlab never imports PIL. The ignore lapses once a fix ships.
+
 # Audit every package pinned in uv.lock against OSV (uv's experimental `uv audit`).
 audit:
-    uv audit --frozen --preview-features audit-command
+    uv audit --frozen --preview-features audit-command --ignore-until-fixed GHSA-rr9w-vmjp-9cg9
